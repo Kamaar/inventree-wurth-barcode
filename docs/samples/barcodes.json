@@ -1,0 +1,12 @@
+{
+  "IMG20261127082800": {
+    "datamatrix": "[)>\u001e06\u001d1P60900213421\u001dQ10\u001d1T298010012537000\u001d16D20250908\u001e\u0004",
+    "note": "decoded from the photo with zxing-cpp",
+    "photo": "label-609-002-134-21.jpg"
+  },
+  "IMG20261127083011": {
+    "datamatrix": "[)>\u001e06\u001d1P94518200\u001dQ20\u001d1T300010032430000\u001d16D20240724\u001e\u0004",
+    "note": "decoded from the photo with zxing-cpp",
+    "photo": "label-945-182-00.jpg"
+  }
+}

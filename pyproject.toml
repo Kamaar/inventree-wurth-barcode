@@ -1,0 +1,56 @@
+# Packaging for the WurthBarcodePlugin InvenTree plugin.
+# Structure follows the InvenTree plugin-creator template:
+# https://github.com/inventree/plugin-creator
+
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inventree-wurth-barcode"
+description = "InvenTree plugin: scan the barcodes of the Würth Elektronik labels (part lookup and purchase order receiving)"
+dynamic = ["version"]
+authors = [
+    { name = "Simone Amadori", email = "simone@amadori.bs.it" },
+]
+readme = "README.md"
+license = "MIT"
+keywords = ["inventree", "plugin", "barcode", "wurth", "wurth-elektronik", "datamatrix"]
+requires-python = ">=3.10"
+dependencies = []
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Framework :: InvenTree",
+]
+
+[project.urls]
+Homepage = "https://github.com/Kamaar/inventree-wurth-barcode"
+Repository = "https://github.com/Kamaar/inventree-wurth-barcode"
+Issues = "https://github.com/Kamaar/inventree-wurth-barcode/issues"
+
+[project.entry-points."inventree_plugins"]
+WurthBarcodePlugin = "wurth_barcode.core:WurthBarcodePlugin"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+]
+
+[tool.setuptools.packages.find]
+where = [""]
+include = ["wurth_barcode*"]
+
+[tool.setuptools.dynamic]
+version = { attr = "wurth_barcode.PLUGIN_VERSION" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+src = ["wurth_barcode"]
+exclude = [".git", "__pycache__", ".venv", "build", "dist"]
+
+[tool.ruff.lint]
+ignore = ["I001", "PIE790", "RUF012"]
