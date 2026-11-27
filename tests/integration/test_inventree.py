@@ -63,6 +63,31 @@ def test_manufacturer_part_bought_from_a_distributor(plugin, wurth, user):
     assert 'supplierpart' not in result
 
 
+def test_inactive_companies_are_ignored(plugin):
+    """A deactivated Würth company is neither used from the settings nor found by name."""
+    from company.models import Company
+
+    previous = {key: plugin.get_setting(key) for key in ('SUPPLIER_ID', 'MANUFACTURER_ID')}
+
+    try:
+        old = Company.objects.create(name='Wurth IT old', is_supplier=True, is_manufacturer=True, active=False)
+        current = Company.objects.create(name='Würth Elektronik IT current', is_supplier=True, is_manufacturer=True)
+        plugin.set_setting('SUPPLIER_ID', old.pk)
+        plugin.set_setting('MANUFACTURER_ID', '')
+
+        # Other active Würth companies may exist in the database: then no unique match
+        others = Company.objects.filter(active=True, name__iregex=r'w(ü|u|ue)rth').exclude(pk=current.pk)
+
+        if not others.exists():
+            assert plugin.get_supplier() == current
+            assert plugin.get_manufacturer() == current
+        else:
+            assert plugin.get_supplier() != old
+    finally:
+        for key, value in previous.items():
+            plugin.set_setting(key, value or '')
+
+
 def test_unknown_or_foreign_barcodes(plugin, jumper, user):
     assert plugin.scan('[)>\x1e06\x1d1P99999999\x1dQ1\x1e\x04', user) is None
     assert plugin.scan('[)>\x1e06\x1dP296-1-ND\x1d1P60900213421\x1d30P732-1-ND\x1dQ10\x1e\x04', user) is None

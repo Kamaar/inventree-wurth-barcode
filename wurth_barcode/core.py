@@ -43,7 +43,7 @@ class WurthBarcodePlugin(SupplierBarcodeMixin, SettingsMixin, InvenTreePlugin):
                 'If empty, a supplier whose name contains "Würth" or "Wurth" is used'
             ),
             'model': 'company.company',
-            'model_filters': {'is_supplier': True},
+            'model_filters': {'is_supplier': True, 'active': True},
         },
         'MANUFACTURER_ID': {
             'name': _('Manufacturer'),
@@ -52,7 +52,7 @@ class WurthBarcodePlugin(SupplierBarcodeMixin, SettingsMixin, InvenTreePlugin):
                 'If empty, a manufacturer whose name contains "Würth" or "Wurth" is used'
             ),
             'model': 'company.company',
-            'model_filters': {'is_manufacturer': True},
+            'model_filters': {'is_manufacturer': True, 'active': True},
         },
     }
 
@@ -143,18 +143,21 @@ class WurthBarcodePlugin(SupplierBarcodeMixin, SettingsMixin, InvenTreePlugin):
     # ---------------------------------------------------------------- companies
 
     def _company(self, setting: str, **flags):
-        """The company selected in a setting, or the only one named as Würth (saved in the setting)."""
+        """The company selected in a setting, or the only active one named as Würth (saved in the setting).
+
+        A selected company which was deleted or deactivated is ignored: the lookup by name is done again.
+        """
         from company.models import Company
 
         if pk := self.get_setting(setting):
-            company = Company.objects.filter(pk=pk).first()
+            company = Company.objects.filter(pk=pk, active=True).first()
 
             if company is not None:
                 return company
 
-            # The selected company was deleted: look it up again by name
+            # The selected company was deleted or deactivated: look it up again by name
 
-        companies = list(Company.objects.filter(WURTH_NAMES, **flags)[:2])
+        companies = list(Company.objects.filter(WURTH_NAMES, active=True, **flags)[:2])
 
         if len(companies) != 1:
             return None

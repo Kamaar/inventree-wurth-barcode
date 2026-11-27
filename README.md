@@ -61,8 +61,11 @@ barcode plugins.
 
 | Setting | Notes |
 |---|---|
-| `SUPPLIER_ID` | Supplier company of the parts bought from Würth Elektronik. If empty, the only supplier whose name contains *Würth*, *Wurth* or *Wuerth* is used (and saved) |
+| `SUPPLIER_ID` | Supplier company of the parts bought from Würth Elektronik. If empty, the only active supplier whose name contains *Würth*, *Wurth* or *Wuerth* is used (and saved) |
 | `MANUFACTURER_ID` | Manufacturer company of the Würth Elektronik parts. If empty, found by name as above |
+
+Only active companies are listed and used: a selected company which is later deleted or deactivated is replaced by
+the lookup by name.
 
 ## Development
 
